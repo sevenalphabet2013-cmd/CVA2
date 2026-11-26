@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Estedad";
+  src: url("/fonts/Estedad-VF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Estedad", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-kia-gray: #808285;
+  --color-kia-dark: #3D3E40;
+  --color-kia-deep: #2B2C2E;
+  --color-kia-bg: #F4F5F6;
+  --color-kia-yellow: #FFCC00;
+  --color-kia-yellow-light: #FFE26A;
+  --color-kia-yellow-soft: #FFF8D6;
+  --color-kia-yellow-ink: #7A5E00;
+}
+
+@layer base {
+  html {
+    font-family: "Estedad", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+/* Custom Range Sliders (SCA Intensity & Roast Level) */
+input[type="range"].sca-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, #E4E6E8 0%, #808285 52%, #2B2C2E 100%);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].roast-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, #D7CCC8 0%, #A1887F 25%, #6D4C41 55%, #3E2723 80%, #1B1210 100%);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].sca-slider::-webkit-slider-thumb,
+input[type="range"].roast-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FFCC00;
+  border: 3px solid #3D3E40;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].sca-slider::-webkit-slider-thumb:active,
+input[type="range"].roast-slider::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+}
+
+input[type="range"].sca-slider::-moz-range-thumb,
+input[type="range"].roast-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FFCC00;
+  border: 3px solid #3D3E40;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+input[type="range"].sca-slider:focus-visible,
+input[type="range"].roast-slider:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.45);
+}
+
+/* Hide scrollbars cleanly on horizontal sample scroller */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ============================================================
+   OFFICIAL SCA CVA VERSION 2 — PRINT / PDF SHEET STYLES
+   ============================================================ */
+#sca-print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  #sca-print-root {
+    display: block !important;
+  }
+
+  .sca-pdf-page {
+    page-break-after: always;
+    break-after: page;
+    width: 100%;
+  }
+
+  .sca-pdf-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "KIA ACADEMY | SCA Coffee Value Assessment",
+  "description": "Mobile-first SCA Coffee Value Assessment (Version 2) digital cupping app with Descriptive and Affective forms, extensive sensory lexicons, and PDF export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
